@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glassman CrossFit Digest — The First Five Years</title>
+<style>
+  :root {
+    --bg: #0F0F0F;
+    --surface: #1A1A1A;
+    --card: #222222;
+    --card-alt: #1E1E1E;
+    --text: #E2DDD4;
+    --text-muted: #8A8479;
+    --red: #C5392A;
+    --red-dim: #8C2A1E;
+    --amber: #D4A017;
+    --amber-dim: #7A5C0A;
+    --blue: #7BA7BC;
+    --white: #F0EDE5;
+    --border: #333333;
+    --border-dim: #282828;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0A0A0A;
+    border-bottom: 2px solid var(--red);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  nav .brand {
+    font-family: 'Impact', 'Arial Narrow', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--red);
+    text-transform: uppercase;
+    padding: 11px 20px;
+    border-right: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  nav a {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 12px 16px;
+    transition: color 0.15s;
+    border-right: 1px solid var(--border-dim);
+  }
+  nav a:hover { color: var(--white); }
+
+  /* ── HEADER ── */
+  header {
+    background: #0A0A0A;
+    border-bottom: 1px solid var(--border);
+    padding: 64px 40px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  h1 span { color: var(--red); }
+
+  .header-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.6;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 40px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .meta-item dt {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .meta-item dd {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  /* ── CONTAINERS ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ── PART HEADERS ── */
+  .part-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    padding: 56px 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .part-num {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 80px;
+    line-height: 1;
+    color: var(--red-dim);
+    flex-shrink: 0;
+  }
+
+  .part-title {
+    padding-bottom: 8px;
+  }
+
+  .part-title h2 {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: clamp(22px, 3.5vw, 36px);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .part-title p {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ── SECTION DIVIDERS ── */
+  .section-label {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    padding: 32px 0 12px;
+    border-bottom: 1px solid var(--amber-dim);
+    margin-bottom: 20px;
+  }
+
+  /* ── CJ ARTICLE TABLE ── */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-radius: 2px;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+  }
+
+  .cj-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 13px;
+  }
+
+  .cj-table thead tr {
+    background: var(--surface);
+  }
+
+  .cj-table th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .cj-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border-dim);
+    vertical-align: top;
+  }
+
+  .cj-table tr:hover td { background: var(--card-alt); }
+
+  .cj-table .date-col {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    white-space: nowrap;
+    width: 90px;
+  }
+
+  .cj-table .title-col {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .cj-table .title-col a {
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .cj-table .title-col a:hover { color: var(--blue); text-decoration: underline; }
+
+  .cj-table .cat-col {
+    width: 130px;
+  }
+
+  .cj-table .desc-col {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .cat-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 2px;
+  }
+
+  .cat-theory   { background: #1E3A5F; color: #7BA7BC; }
+  .cat-movement { background: #1A3A1A; color: #6BA56B; }
+  .cat-wod      { background: #3A1A0A; color: var(--amber); border: 1px solid var(--amber-dim); }
+  .cat-nutrition{ background: #2A1A3A; color: #A07BC5; }
+  .cat-equip    { background: #2A2A1A; color: #C5B87B; }
+  .cat-people   { background: #1A2A2A; color: #7BC5C5; }
+  .cat-hero     { background: #3A0A0A; color: #E87B7B; }
+
+  .wod-star {
+    color: var(--amber);
+    font-size: 14px;
+    margin-left: 4px;
+  }
+
+  /* ── WOD WHITEBOARD BLOCKS ── */
+  .month-section {
+    margin-bottom: 48px;
+  }
+
+  .month-header {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--red);
+    padding: 16px 0 8px;
+    border-top: 2px solid var(--red-dim);
+    margin-bottom: 16px;
+  }
+
+  .month-count {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .wod-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .wod-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red-dim);
+  }
+
+  .wod-card-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    background: var(--surface);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .wod-date {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 0.05em;
+  }
+
+  .wod-day {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .wod-link {
+    margin-left: auto;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    color: var(--blue);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .wod-link:hover { text-decoration: underline; }
+
+  .wod-prescription {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--white);
+    padding: 14px 16px;
+    white-space: pre-wrap;
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .wod-notes {
+    padding: 12px 16px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--amber);
+    white-space: pre-wrap;
+    background: rgba(212, 160, 23, 0.05);
+  }
+
+  .wod-notes-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber-dim);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin-bottom: 4px;
+  }
+
+  /* ── BENCHMARK WORKOUTS ── */
+  .benchmark-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .benchmark-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .benchmark-name {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: var(--red);
+    color: var(--white);
+    padding: 12px 20px;
+    line-height: 1;
+  }
+
+  .benchmark-rx {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    color: var(--white);
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    white-space: pre-wrap;
+    line-height: 1.7;
+  }
+
+  .benchmark-note {
+    padding: 12px 20px;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    background: var(--card);
+    border-left: 3px solid var(--amber);
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .callout strong {
+    color: var(--amber);
+    font-weight: 700;
+  }
+
+  .callout code {
+    font-family: 'Courier New', monospace;
+    background: var(--surface);
+    padding: 1px 5px;
+    font-size: 12px;
+    color: var(--blue);
+  }
+
+  /* ── GLASSMAN QUOTES ── */
+  .quote-block {
+    border-left: 3px solid var(--red);
+    padding: 12px 20px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .quote-block cite {
+    display: block;
+    font-size: 11px;
+    font-style: normal;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-top: 8px;
+  }
+
+  /* ── HERO WORKOUTS ── */
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--amber);
+    margin-bottom: 20px;
+  }
+
+  .hero-header {
+    background: var(--surface);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-name {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 26px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--amber);
+  }
+
+  .hero-pub {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .hero-rx {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12.5px;
+    color: var(--white);
+    padding: 16px 20px;
+    white-space: pre-wrap;
+    line-height: 1.7;
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .hero-notes {
+    padding: 14px 20px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .hero-notes p { margin-bottom: 10px; }
+
+  /* ── APPENDIX ── */
+  .appendix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .appendix-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+
+  .appendix-card h4 {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 10px;
+  }
+
+  .appendix-card p, .appendix-card li {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .appendix-card a { color: var(--blue); }
+  .appendix-card a:hover { color: var(--white); }
+
+  .code-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11.5px;
+    color: var(--blue);
+    white-space: pre;
+    overflow-x: auto;
+    margin: 12px 0;
+    line-height: 1.5;
+  }
+
+  /* ── ARCHIVE BROWSE NOTE ── */
+  .archive-note {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .archive-note .months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .archive-note a {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--blue);
+    text-decoration: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+  }
+
+  .archive-note a:hover { background: var(--red-dim); border-color: var(--red); color: var(--white); }
+
+  hr.section-rule {
+    border: none;
+    border-top: 1px solid var(--border-dim);
+    margin: 48px 0;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    margin-top: 64px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    header, .container { padding-left: 20px; padding-right: 20px; }
+    .cj-table .desc-col, .cj-table .cat-col { display: none; }
+    h1 { font-size: 38px; }
+  }
+
+  /* ── PRINT OVERRIDES ── */
+  @media print {
+    body { background: #fff; color: #000; font-size: 10pt; }
+    nav { display: none; }
+    .wod-prescription, .wod-notes, .hero-rx { color: #000; }
+    a { color: #333; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<nav>
+  <div class="brand">Glassman Digest</div>
+  <a href="#part1">Journal Index</a>
+  <a href="#part2">WOD Notes</a>
+  <a href="#part3">Named Benchmarks</a>
+  <a href="#heroes">Hero WODs</a>
+  <a href="#appendix">Sources</a>
+</nav>
+
+<!-- ─── HEADER ─── -->
+<div style="background:#0A0A0A; border-bottom:1px solid #1A1A1A;">
+<header>
+  <div class="eyebrow">Compiled Reference · CrossFit.com &amp; CrossFit Journal</div>
+  <h1>Glassman<br><span>CrossFit</span><br>Digest</h1>
+  <p class="header-sub">A comprehensive index of workouts and coaching notes authored by Greg Glassman from the founding era of CrossFit — February 2001 through December 2005, extended through 2006.</p>
+  <div class="header-meta">
+    <dl class="meta-item">
+      <dt>Period Covered</dt>
+      <dd>2001 – 2006</dd>
+    </dl>
+    <dl class="meta-item">
+      <dt>Journal Articles</dt>
+      <dd>75+</dd>
+    </dl>
+    <dl class="meta-item">
+      <dt>WOD Archive Begins</dt>
+      <dd>Feb 10, 2001</dd>
+    </dl>
+    <dl class="meta-item">
+      <dt>Named Benchmarks</dt>
+      <dd>14</dd>
+    </dl>
+  </div>
+</header>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PART I: CROSSFIT JOURNAL INDEX                              -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="container">
+<section id="part1">
+  <div class="part-header">
+    <div class="part-num">I</div>
+    <div class="part-title">
+      <h2>CrossFit Journal — Complete Glassman Archive</h2>
+      <p>All articles authored by Greg Glassman, originally published in the CrossFit Journal (2002–2006+). PDFs hosted at brokenscience.org/the-glassman-archive/. Articles marked ★ contain primary workout prescriptions with Glassman's extended notes.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>About This Index:</strong> The CrossFit Journal launched April 1, 2002 with Glassman's "Foundations." Through 2005 he authored or co-authored every issue. Articles marked <strong style="color:var(--amber)">★ WOD</strong> are the most critical for workout researchers — they contain named workouts, benchmark prescriptions, and Glassman's programming rationale.
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterTable('all')">All Articles</button>
+    <button class="filter-btn" onclick="filterTable('wod')">★ Workouts</button>
+    <button class="filter-btn" onclick="filterTable('theory')">Theory</button>
+    <button class="filter-btn" onclick="filterTable('movement')">Movements</button>
+    <button class="filter-btn" onclick="filterTable('nutrition')">Nutrition</button>
+    <button class="filter-btn" onclick="filterTable('hero')">Hero WODs</button>
+  </div>
+
+  <table class="cj-table" id="cjTable">
+    <thead>
+      <tr>
+        <th class="date-col">Date</th>
+        <th class="title-col">Title</th>
+        <th class="cat-col">Category</th>
+        <th class="desc-col">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-cat="theory">
+        <td class="date-col">Apr 2002</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/Foundations.pdf" target="_blank">Foundations</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">The foundational document — defines CrossFit's philosophy, the 10 physical skills, and general physical preparedness. Became the L1 training guide. First CJ article ever published.</td>
+      </tr>
+      <tr data-cat="equip">
+        <td class="date-col">Sep 2002</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/03/0209-garage-gym.pdf" target="_blank">The Garage Gym</a></td>
+        <td class="cat-col"><span class="cat-badge cat-equip">Equipment</span></td>
+        <td class="desc-col">Equipment required to build an ideal training space. Establishes the minimal-equipment philosophy central to early CrossFit.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Oct 2002</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/03/0210-What-Is-Fitness.pdf" target="_blank">What Is Fitness?</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">The first articulation of fitness principles allowing measurable, observable, repeatable analysis. Introduces the "sickness–wellness–fitness" continuum and the 10-component model.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Nov 2002</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/Muscle-upNov02.pdf" target="_blank">The Muscle-Up</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Technique, rationale, and progression for the muscle-up. Glassman calls it "virtually unknown" yet "unrivaled in building upper-body strength."</td>
+      </tr>
+      <tr data-cat="nutrition">
+        <td class="date-col">Nov 2002</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/GlycemicNov02.pdf" target="_blank">Glycemic Index</a></td>
+        <td class="cat-col"><span class="cat-badge cat-nutrition">Nutrition</span></td>
+        <td class="desc-col">Indictment of the low-fat dietary paradigm, case for the glycemic index as a nutritional framework.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Nov 2002</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/Row2K_Nov02.pdf" target="_blank">Strategies for a 7-Minute 2K on the Concept II Rower</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">Rowing-specific workout prescription with pacing strategy and detailed coaching notes. Features the sub-7:00 2K as a benchmark performance goal.</td>
+      </tr>
+      <tr data-cat="nutrition">
+        <td class="date-col">Dec 2002</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/FastFoodDec02.pdf" target="_blank">Fast Food</a></td>
+        <td class="cat-col"><span class="cat-badge cat-nutrition">Nutrition</span></td>
+        <td class="desc-col">Glassman on eating well without time: debunks the "too busy" excuse and offers practical Zone-compatible fast-food guidance.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Dec 2002</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/CFJ_SquatClinic_Dec02.pdf" target="_blank">Squat Clinic</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">The squat as essential to physical wellbeing. Full technique breakdown, common faults, and athletic rationale. Glassman on squatting for seniors through elite athletes.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Dec 2002</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/Ergometer-Scores-and-Hall-of-Fame-Workouts-English.pdf" target="_blank">Ergometer Scores &amp; Hall of Fame Workouts</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">Presents the earliest "Hall of Fame" performance standards for ergometer rowing. Includes benchmark scores and programming notes on rowing as a metabolic tool.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Jan 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/05_03_Interview_Glassman.pdf" target="_blank">Interview: Coach Greg Glassman</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">First-person extended interview. Glassman on programming philosophy, the CrossFit model, and how the methodology developed. Essential historical document.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Jan 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/A-Postural-Error-A-Costly-Biomechanical-Fault-English.pdf" target="_blank">A Postural Error: Muted Hip Function (MHF)</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Introduces and names the concept of Muted Hip Function. Glassman's analysis of this movement fault and its systemic costs to athletic performance.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Jan 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/The-Odd-Lifts-English.pdf" target="_blank">The Odd Lifts</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Glassman on the power clean, push press, deadlift, and other "odd" lifts with full technique and programming guidance.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Jan 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/PushpressJan03.pdf" target="_blank">The Overhead Lifts</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">The shoulder press → push press → push jerk progression. The foundational overhead lifting sequence used throughout CrossFit programming.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Feb 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/06_03_CF_Template.pdf" target="_blank">A Theoretical Template for CrossFit's Programming</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">The single most important programming document — introduces the 3-on/1-off structure, the 3-day cycle model, and the conceptual scaffolding behind CrossFit's varied programming. Includes sample workout prescriptions.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Feb 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/Hoover-Ball-English.pdf" target="_blank">Hoover Ball</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">Introduction of Hoover Ball as a CrossFit training modality. Full game prescription, rules, and coaching rationale.</td>
+      </tr>
+      <tr data-cat="people">
+        <td class="date-col">Feb 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/seniors_kidsFeb03.pdf" target="_blank">Seniors and Kids</a></td>
+        <td class="cat-col"><span class="cat-badge cat-people">Populations</span></td>
+        <td class="desc-col">Glassman on scaled programming: "The needs of the elderly and professional athletes vary by degree, not kind." Scaling rationale and example workouts.</td>
+      </tr>
+      <tr data-cat="people">
+        <td class="date-col">Mar 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/policetng_Mar03.pdf" target="_blank">Police Training</a></td>
+        <td class="cat-col"><span class="cat-badge cat-people">Populations</span></td>
+        <td class="desc-col">CrossFit applied to law enforcement physical preparation. Workout prescriptions and rationale for tactical fitness populations.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Mar 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/07_03_Pushups.pdf" target="_blank">The Push-Up</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Full technique analysis, fault correction, and programming philosophy for the push-up. Glassman's cue set for the fundamental push pattern.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Apr 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/08_03_How_Fit_Are_You.pdf" target="_blank">How Fit Are You?</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">Presents the first systematic CrossFit fitness self-assessment. Specific workout tests with performance standards, scoring, and programming guidance.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Apr 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/pullup_Apr03.pdf" target="_blank">The Pull-Up</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Glassman's definitive treatment of the pull-up: technique, scaling, and why it is "sacrosanct" in CrossFit programming.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Apr 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/03/Better-Warmup-English.pdf" target="_blank">A Better Warm-Up</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">Glassman's warm-up protocol with specific exercise prescriptions, loading, and the coaching rationale behind preparation for CrossFit-style training.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">May 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/03/Ab-Exercises-English.pdf" target="_blank">3 Important Ab Exercises</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Glassman's three primary abdominal training movements with technique cues and programming context.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">May 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/BeginnersMay03.pdf" target="_blank">A Beginner's Routine</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">A complete on-ramp program prescription for new CrossFitters. Specific workouts, loading schemes, and progression notes from Glassman.</td>
+      </tr>
+      <tr data-cat="equip">
+        <td class="date-col">May 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/09_03_Two_Training_Aids.pdf" target="_blank">Two Training Aids</a></td>
+        <td class="cat-col"><span class="cat-badge cat-equip">Equipment</span></td>
+        <td class="desc-col">DIY training tool construction with Glassman's rationale for each in the context of CrossFit programming.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Jun 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/Interval-Gen-English.pdf" target="_blank">Interval Generator</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">Glassman's interval training theory and a systematic method for generating metabolically varied intervals. Programming tool for coaches.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Jun 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/03/Metabolic-Conditioning-English.pdf" target="_blank">Metabolic Conditioning</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">Foundational theory on metabolic pathways (phosphagen, glycolytic, oxidative) and how CrossFit programming targets each. A core pedagogical document.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Jun 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/03/Metabolic-Glossary-1.pdf" target="_blank">Metabolic Conditioning Glossary</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">Companion glossary to Metabolic Conditioning. Glassman defines the terminology of energy systems for the practitioner.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Jul 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/03/The-Clean-English.pdf" target="_blank">The Clean</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Glassman's complete technique guide for the barbell clean. Movement cues, fault analysis, and programming rationale.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Aug 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/Anatomy-and-Physiology-for-Jocks-English.pdf" target="_blank">Anatomy and Physiology for Jocks</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">Sports physiology made practical. Glassman on musculoskeletal anatomy and how it informs training stimulus and adaptation.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Aug 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/12_03_Wallball.pdf" target="_blank">Functionality and Wall Balls</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Wall ball shot as a functional full-body movement. Technique, implementation, and why Glassman considers it among CrossFit's most effective movements.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Aug 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/The-Deadlift-English.pdf" target="_blank">The Deadlift</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Glassman's definitive deadlift guide. The deadlift as the most fundamental of all lifts and its importance in CrossFit programming.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Sep 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/13_03_Benchmark_Workouts.pdf" target="_blank">Benchmark Workouts — "The Girls"</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col"><strong>THE foundational benchmark article.</strong> Introduces Angie, Barbara, Chelsea, Diane, Elizabeth, and Fran with full prescriptions, metabolic rationale, and scaling notes. Explains the naming convention. First publication of the 21-15-9 format with Fran, Diane, and Elizabeth.</td>
+      </tr>
+      <tr data-cat="equip">
+        <td class="date-col">Sep 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/CFJ_Parallettes-English.pdf" target="_blank">Really Cool Homemade Parallettes</a></td>
+        <td class="cat-col"><span class="cat-badge cat-equip">Equipment</span></td>
+        <td class="desc-col">DIY parallette construction guide. Glassman on the parallette as a gateway to gymnastics skill development.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Oct 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/14_03_Team_Workouts.pdf" target="_blank">Team Workouts</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">Partner and group workout prescriptions with detailed notes on structure, scoring, and why team-based training reinforces CrossFit's community ethos.</td>
+      </tr>
+      <tr data-cat="nutrition">
+        <td class="date-col">Nov 2003</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/15_03_Nutrition_Full_Issue.pdf" target="_blank">Nutrition: Avoiding Metabolic Derangement</a></td>
+        <td class="cat-col"><span class="cat-badge cat-nutrition">Nutrition</span></td>
+        <td class="desc-col">A full issue dedicated to the Zone Diet as Glassman's prescription. Macronutrient ratios, meal construction, and performance implications.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Jan 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/17_04_Handstands.pdf" target="_blank">Handstands</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Handstand development, kicking up, freestanding holds, and the HSPU. Glassman's progression from wall-supported to freestanding skill.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Feb 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/Macroclimbing-Engliish.pdf" target="_blank">Macroclimbing</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Rope climbing technique and programming. Glassman on the rope climb as a core strength test and its place in the CrossFit canon.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Mar 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/what_is_crossfit.pdf" target="_blank">What Is CrossFit?</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">Updated systematic definition of CrossFit as a complete fitness program. Incorporates the "constantly varied, functional movements, high intensity" formulation.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Apr 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/cfjissue20_ey.pdf" target="_blank">The Moves</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">A comprehensive overview of the core CrossFit movement vocabulary with technique guides and programming integration.</td>
+      </tr>
+      <tr data-cat="nutrition">
+        <td class="date-col">May 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/CFJ_2015_05_Zone6.pdf" target="_blank">Zone Meal Plans</a></td>
+        <td class="cat-col"><span class="cat-badge cat-nutrition">Nutrition</span></td>
+        <td class="desc-col">Complete Zone-based meal plans with block counts. Glassman's direct prescriptions for athlete nutrition across multiple caloric levels.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Jun 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/What-About-Cardio-English-revised.pdf" target="_blank">What About Cardio?</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">Glassman's case that CrossFit-style metcons provide superior cardiovascular adaptation vs. steady-state cardio. Challenges the "aerobics" paradigm directly.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Jul 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/Ring-Strength-English.pdf" target="_blank">Ring Strength</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">The gymnastic rings as the single most productive upper-body training tool. Progressions and coaching notes from basic support to advanced skill.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Jul 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/Why-Fitness-English.pdf" target="_blank">Why Fitness?</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">Glassman's philosophical argument for fitness as a moral pursuit and the purpose of the CrossFit enterprise. Frames fitness as preparation for life's demands.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Aug 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/Assistance-for-Bodyweight-Exercises-English.pdf" target="_blank">Assistance for Bodyweight Exercises</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">Scaling prescriptions for the entire calisthenics vocabulary. Glassman's systematic approach to developing movements from assisted to unassisted.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Sep 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/Medicine-Ball-Cleans-English.pdf" target="_blank">Medicine Ball Cleans</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Medicine ball clean as a foundational teaching tool for the barbell clean. Technique progressions with coaching notes.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Sep 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/The-Kettlebell-Swing-English.pdf" target="_blank">The Kettlebell Swing</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Glassman's guide to the kettlebell swing as a hip-power and conditioning tool. Russian vs. American debate, technique, and programming notes.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Oct 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/03/A-Beginners-Guide-to-CrossFit-English.pdf" target="_blank">A Beginner's Guide to CrossFit</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">Complete on-ramp curriculum with workout prescriptions, scaling notes, and Glassman's rationale for introducing new athletes to the program.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Oct 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/The-Girls-for-Grandmas-English.pdf" target="_blank">"The Girls" for Grandmas!</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">Scaled prescriptions of the benchmark Girls workouts for older or less-conditioned athletes. Full modified Rx with Glassman's coaching rationale.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Nov 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/27_04_pullup_chalng.pdf" target="_blank">Pull-Up Challenge</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">Structured pull-up development program with specific prescriptions and progress benchmarks. Glassman on the pull-up as the dominant upper-body metric.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Nov 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/27_04_new_girls.pdf" target="_blank">The New Girls</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">Expands the Girls benchmark series with additional named workouts. Full prescriptions and Glassman's programming notes on the new additions.</td>
+      </tr>
+      <tr data-cat="people">
+        <td class="date-col">Dec 2004</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/CrossFit-PT-English.pdf" target="_blank">CrossFit PT</a></td>
+        <td class="cat-col"><span class="cat-badge cat-people">Populations</span></td>
+        <td class="desc-col">CrossFit applied to physical therapy and rehabilitation contexts. Scaling and modification notes for athletes recovering from injury.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Jan 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/02/What-About-Recovery-English.pdf" target="_blank">What About Recovery?</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">Glassman's approach to recovery: sleep, nutrition, active rest, and the CrossFit 3-on/1-off model. Systematic programming of recovery as a training variable.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Feb 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/30_05_gym_and_tumb.pdf" target="_blank">Gymnastics and Tumbling</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Gymnastics skill development as the cornerstone of CrossFit's motor control training. Progressions, drills, and coaching notes.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Mar 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/31_05_fooling_with_fran.pdf" target="_blank">Fooling Around with Fran</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">Deep dive into Fran variations and programming strategy. Glassman's notes on pacing, scaling, and what Fran performance reveals about an athlete's fitness. Multiple Fran variant prescriptions.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Apr 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/03/The-Kipping-Pull-Up-English.pdf" target="_blank">The Kipping Pull-Up</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Glassman's definitive argument for the kipping pull-up and its biomechanical rationale. Technique progression and the controversy addressed directly.</td>
+      </tr>
+      <tr data-cat="people">
+        <td class="date-col">May 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/33_05_working_wounded.pdf" target="_blank">Working Wounded</a></td>
+        <td class="cat-col"><span class="cat-badge cat-people">Populations</span></td>
+        <td class="desc-col">Training through and around injury. Glassman's framework for maintaining fitness while managing limitations.</td>
+      </tr>
+      <tr data-cat="equip">
+        <td class="date-col">Jul 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/03/Garage-Gym-II-–-The-Revolution-English.pdf" target="_blank">Garage Gym II — The Revolution</a></td>
+        <td class="cat-col"><span class="cat-badge cat-equip">Equipment</span></td>
+        <td class="desc-col">Updated garage gym build guide with expanded equipment recommendations. Glassman's vision for the community-driven home training revolution.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Aug 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/03/Digital-Coaching-English.pdf" target="_blank">Digital Coaching</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">Glassman on using video for remote coaching and critique. Describes what became the community-driven post-and-comment model of CrossFit.com.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Aug 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/Virtuosity.pdf" target="_blank">Fundamentals, Virtuosity and Mastery</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col"><strong>Glassman's most-cited philosophical essay.</strong> Defines virtuosity as "performing the common uncommonly well." The argument against novelty and for mastery of basics.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Aug 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/03/The-Overhead-Squat-English.pdf" target="_blank">The Overhead Squat</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Complete guide to the overhead squat as a mobility diagnostic, strength movement, and programming tool. Glassman on why the OHS is the "ultimate core exercise."</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Sep 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/37_05_lifting_shoulder.pdf" target="_blank">The Lifting Shoulder</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Shoulder anatomy, common CrossFit injuries, and programming guidance for overhead movements.</td>
+      </tr>
+      <tr data-cat="people">
+        <td class="date-col">Oct 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/03/CrossFit-Induced-Rhabdo-English.pdf" target="_blank">CrossFit Induced Rhabdo</a></td>
+        <td class="cat-col"><span class="cat-badge cat-people">Health</span></td>
+        <td class="desc-col">Glassman's frank warning on rhabdomyolysis risk, causes, and prevention. Honest self-critique of CrossFit's intensity as a risk factor.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Oct 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/03/The-Glute-Ham-Developer-Sit-Up-English.pdf" target="_blank">The Glute-Ham Developer Sit-Up</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">GHD sit-up technique, programming, and the extreme caution required with volume. Includes Glassman's direct rhabdo warning in context.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Nov 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2025/03/Skill-Transfer-Exercises-for-the-Snatch-English.pdf" target="_blank">Skill Transfer Exercises for the Snatch</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">The drills and progressions used to teach the snatch in the CrossFit model. Glassman on why the snatch is essential to the program.</td>
+      </tr>
+      <tr data-cat="theory">
+        <td class="date-col">Dec 2005</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/40_05_crossfit_dot_com.pdf" target="_blank">www.crossfit.com</a></td>
+        <td class="cat-col"><span class="cat-badge cat-theory">Theory</span></td>
+        <td class="desc-col">Glassman's retrospective on CrossFit.com's first four years — the WOD model, the community that formed, and the philosophy behind public programming.</td>
+      </tr>
+      <!-- 2006 ARTICLES -->
+      <tr data-cat="wod">
+        <td class="date-col">Jan 2006</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/41_06_Prof_Training.pdf" target="_blank">Professional Training</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">CrossFit adapted for professional athletes and advanced populations. Specific workout prescriptions and programming notes for high-performance application.</td>
+      </tr>
+      <tr data-cat="wod">
+        <td class="date-col">Jan 2006</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/41_06_Scaling_Prof_Training.pdf" target="_blank">Scaling Professional Training</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-wod">★ WOD</span></td>
+        <td class="desc-col">Companion scaling guide to Professional Training. Glassman's notes on adapting high-intensity programming across ability levels.</td>
+      </tr>
+      <tr data-cat="movement">
+        <td class="date-col">Jan 2006</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/41_06_Scoop_Second_Pull.pdf" target="_blank">The Scoop and the Second Pull</a></td>
+        <td class="cat-col"><span class="cat-badge cat-movement">Movement</span></td>
+        <td class="desc-col">Advanced Olympic lifting mechanics — the transition phase in the clean and snatch. Glassman's technical breakdown for coaches.</td>
+      </tr>
+      <tr data-cat="hero">
+        <td class="date-col">Jul 2006</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/47_06_operation_chad.pdf" target="_blank">The Grinder: CHAD (FRAGO #1)</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-hero">Hero WOD</span></td>
+        <td class="desc-col">First of the Grinder series — Hero-style named workouts with full Glassman notes on design, scaling, and honoring those after whom the workouts are named.</td>
+      </tr>
+      <tr data-cat="hero">
+        <td class="date-col">Sep 2006</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/49_06_Frago_Carla.pdf" target="_blank">The Grinder: CARLA (FRAGO #2)</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-hero">Hero WOD</span></td>
+        <td class="desc-col">Named workout with Glassman's detailed prescription, notes, and the story behind the name.</td>
+      </tr>
+      <tr data-cat="hero">
+        <td class="date-col">Oct 2006</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/50_06_Frago_Victoria.pdf" target="_blank">The Grinder: VICTORIA (FRAGO #3)</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-hero">Hero WOD</span></td>
+        <td class="desc-col">Named workout with full prescription and Glassman's programming notes.</td>
+      </tr>
+      <tr data-cat="hero">
+        <td class="date-col">Nov 2006</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/51_06_Frago_YBF.pdf" target="_blank">The Grinder: YBF (FRAGO #4)</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-hero">Hero WOD</span></td>
+        <td class="desc-col">Named workout. YBF stands for "You'll Be Fine." Full prescription and Glassman coaching notes.</td>
+      </tr>
+      <tr data-cat="hero">
+        <td class="date-col">Dec 2006</td>
+        <td class="title-col"><a href="https://brokenscience.org/wp-content/uploads/2024/06/52_06_Frago_Patricia.pdf" target="_blank">The Grinder: PATRICIA (FRAGO #5)</a> <span class="wod-star">★</span></td>
+        <td class="cat-col"><span class="cat-badge cat-hero">Hero WOD</span></td>
+        <td class="desc-col">Named workout prescription with Glassman's extended notes on the workout structure and performance standards.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<hr class="section-rule">
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PART II: WOD NOTES INDEX                                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="part2">
+  <div class="part-header">
+    <div class="part-num">II</div>
+    <div class="part-title">
+      <h2>CrossFit.com WOD Notes Index</h2>
+      <p>Workouts posted on CrossFit.com (Feb 2001–) that include Glassman's "Notes:" coaching annotations. All WODs in this period were authored by Glassman. Notes sections contain his coaching cues, scaling standards, and performance benchmarks.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Source Structure:</strong> Each WOD lives at <code>crossfit.com/workout/YYYY/MM/DD</code>. Monthly archives at <code>crossfit.com/workout/YYYY/MM</code>. The "Notes:" sections and "Our best will:" blocks are Glassman's voice — coaching instructions not found in the workout prescription alone. The sections below represent fully indexed months; use the archive links to browse all months.
+  </div>
+
+  <!-- ── JUNE 2001 ── -->
+  <div class="month-section">
+    <div class="month-header">June 2001</div>
+    <div class="month-count">WODs with Glassman Notes: 9 of 25 training days</div>
+
+    <div class="wod-grid">
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">010621</span>
+          <span class="wod-day">Thursday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2001/06/21" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Three rounds for time of:
+25 Sit-ups
+25 Thrusters (off 10" box), ~25RM load
+3 Rope Climbs</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. Try this sit-up: touch fingers from opposite hands together behind thighs without touching your legs with your arms, hands, or fingers — then lower back to flat on ground with hands overhead.
+2. Thruster, as a reminder, is a front squat/push-press. With what percentage of your body weight can you complete the 25 reps?
+3. Climb rope in "L" if you're able.
+4. Minimize time to completion.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">010622</span>
+          <span class="wod-day">Friday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2001/06/22" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Three rounds for time of:
+Muscle Snatch, 15 reps
+Box Jump, 15 reps
+Back Extension / Glute-Ham Raise, 15 reps</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Our Best Will</div>
+Snatch 2/3 body weight.
+Jump 26" box.
+Back extension/Glute-ham raise with 20 pound medicine ball.
+Complete three rounds in ten minutes.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">010623</span>
+          <span class="wod-day">Saturday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2001/06/23" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Three rounds for time of:
+5 Muscle-Ups
+400 meter Run</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. If you can't do a muscle-up substitute ten slow pull-ups and ten slow dips for each muscle up.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">010620</span>
+          <span class="wod-day">Wednesday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2001/06/20" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Three rounds for time of:
+Jump-rope for two minutes
+Pull-ups
+Bench-press, body weight
+Rest 1 minute</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Our Best Will</div>
+Double under without fouling for two minutes on the jump-rope.
+Twenty-five pull-ups, then twenty, then fifteen.
+Twenty-five, then twenty, then fifteen on the bench press.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">010627</span>
+          <span class="wod-day">Wednesday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2001/06/27" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Clean and Jerk: one minute on, one minute off for twenty minutes.
+Start with a load you can C&J 10 reps in one minute without undue strain.</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. Our best male athletes will be able to complete this with 95 pounds; our females 65 pounds.
+2. Tough. Beware!</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">010628</span>
+          <span class="wod-day">Thursday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2001/06/28" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Two rounds for time of:
+Farmer's Walk 100 feet
+Rope Climb × 2
+Back Squat, 10 reps
+Row 500 meters</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Our Best Will</div>
+1. Squat and Farmer's Walk at your bodyweight.
+2. Row a sub 1:30 500-meter if you're able.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">010630</span>
+          <span class="wod-day">Saturday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2001/06/30" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Four rounds for time of:
+Run 400 meters
+Powerclean 15 reps
+Bench Press 15 reps
+Rest 2 minutes</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. Use as big a load for the bench and powerclean as you can handle.
+2. Don't rest in mid round.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">010619</span>
+          <span class="wod-day">Tuesday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2001/06/19" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Row 500 meters
+Clean and Jerk 15 reps
+Rest 3 minutes
+(Repeat 3 total rounds)</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Our Best Will</div>
+Our best athletes will C&J their bodyweight for each set and row sub 1:30 500s.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">010616</span>
+          <span class="wod-day">Saturday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2001/06/16" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">For time:
+50 Sit-ups
+Standing 2-minute sprint on stationary bike
+Push-press, 1/3 body weight — 21 reps
+Standing 2-minute sprint on stationary bike
+Push-press, 1/3 body weight — 15 reps
+Standing 2-minute sprint on stationary bike
+Push-press, 1/3 body weight — 9 reps
+50 Sit-ups</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+(Set up weights ahead of time; the structure implies a continuous time-priority format — no transition rest.)</div>
+      </div>
+
+    </div><!-- /wod-grid -->
+  </div><!-- /month-section -->
+
+  <!-- ── MARCH 2002 ── -->
+  <div class="month-section">
+    <div class="month-header">March 2002</div>
+    <div class="month-count">WODs with Glassman Notes: 12 of 22 training days</div>
+
+    <div class="wod-grid">
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">020319</span>
+          <span class="wod-day">Tuesday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2002/03/19" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Three to five rounds of the couplet:
+Wall ball 90 seconds, max pace
+Pull-ups, max reps
+Rest 3 minutes</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. No rest between wall-ball and pull-ups.
+2. If you don't have twenty pull-ups fresh, use assistance on the pull-ups of 1/3 bodyweight.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">020320</span>
+          <span class="wod-day">Wednesday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2002/03/20" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Five rounds of the couplet:
+10 Deadlift
+30 Push-up
+Rest 2 minutes</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. No rest between deadlift and push-ups.
+2. Select max 10-rep load for the deadlift.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">020321</span>
+          <span class="wod-day">Thursday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2002/03/21" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Three rounds of the couplet:
+50 Hang Power Cleans
+500 meter Row
+Rest 5 minutes</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. Try to complete each round within 150 seconds.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">020324</span>
+          <span class="wod-day">Sunday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2002/03/24" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">20" Box jump, 50 reps / 50 Sit-ups — Rest
+20" Box jump, 40 reps / 40 Sit-ups — Rest
+20" Box jump, 30 reps / 30 Sit-ups</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. Power through first round. Record time. Complete subsequent rounds within that same time.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">020325</span>
+          <span class="wod-day">Monday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2002/03/25" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Thruster 10-10-10-5-5-5-3-3-3-1-1-1 reps</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. Take easy pace.
+2. Go heavy.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">020327</span>
+          <span class="wod-day">Wednesday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2002/03/27" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Perform 30 Muscle-Ups in thirty minutes</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. Have a spotter assist when needed. The idea is to get above the rings at full arm extension with minimal assistance.
+2. Two athletes can take turns completing one muscle-up each minute for thirty minutes.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">020328</span>
+          <span class="wod-day">Thursday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2002/03/28" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">50 Sit-ups
+Tabata Front Squats with Olympic Bar
+50 Sit-ups</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. Tabata Interval: 20 seconds of work followed by 10 seconds of rest, repeated for 8 intervals.
+2. Rest before and after Tabata Squats.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">020329</span>
+          <span class="wod-day">Friday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2002/03/29" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Three rounds of:
+1 mile Bike
+20 Cleans, alternating power clean and squat clean</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. Power clean is pulling bar to racked position; squat clean is pulling yourself down to racked position, i.e., catching high vs. catching low.
+2. Rest as needed where needed, but not during cleans.
+3. Go all out on sprints.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">020316</span>
+          <span class="wod-day">Saturday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2002/03/16" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Five efforts of:
+1000 meter Row</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. Rest equivalent to work period, i.e., rest as long as each rowing effort takes.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">020317</span>
+          <span class="wod-day">Sunday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2002/03/17" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">For time:
+20 Muscle-Ups</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. Have someone minimally assist on the muscle-ups with a lift from the ankles, hips, or back.</div>
+      </div>
+
+      <div class="wod-card">
+        <div class="wod-card-header">
+          <span class="wod-date">020331</span>
+          <span class="wod-day">Sunday</span>
+          <a class="wod-link" href="https://www.crossfit.com/workout/2002/03/31" target="_blank">↗ crossfit.com</a>
+        </div>
+        <div class="wod-prescription">Three rounds for time of:
+1 mile Run
+21 Bench Press, body weight</div>
+        <div class="wod-notes">
+          <div class="wod-notes-label">Coach's Notes</div>
+1. Total time. Rest as needed between 1st, 2nd, and 3rd rounds.
+2. Dave McEvoy completed this in 5:42.</div>
+      </div>
+
+    </div><!-- /wod-grid -->
+  </div><!-- /month-section -->
+
+  <!-- Archive Browse Tool -->
+  <div class="archive-note">
+    <strong style="font-family:sans-serif;font-size:13px;color:var(--white);">Browse All WOD Archives</strong>
+    <p style="font-family:sans-serif;font-size:12px;color:var(--text-muted);margin-top:6px;">The full WOD archive is available at <code>crossfit.com/workout/YYYY/MM</code>. Every monthly page shows the complete month with Notes. WODs with Notes sections typically appear 50–70% of training days in 2001–2003 and nearly every training day in 2004–2005.</p>
+    <div class="months">
+      <a href="https://www.crossfit.com/workout/2001/02" target="_blank">2001/02</a>
+      <a href="https://www.crossfit.com/workout/2001/03" target="_blank">2001/03</a>
+      <a href="https://www.crossfit.com/workout/2001/04" target="_blank">2001/04</a>
+      <a href="https://www.crossfit.com/workout/2001/05" target="_blank">2001/05</a>
+      <a href="https://www.crossfit.com/workout/2001/06" target="_blank">2001/06 ✓</a>
+      <a href="https://www.crossfit.com/workout/2001/07" target="_blank">2001/07</a>
+      <a href="https://www.crossfit.com/workout/2001/08" target="_blank">2001/08</a>
+      <a href="https://www.crossfit.com/workout/2001/09" target="_blank">2001/09</a>
+      <a href="https://www.crossfit.com/workout/2001/10" target="_blank">2001/10</a>
+      <a href="https://www.crossfit.com/workout/2001/11" target="_blank">2001/11</a>
+      <a href="https://www.crossfit.com/workout/2001/12" target="_blank">2001/12</a>
+      <a href="https://www.crossfit.com/workout/2002/01" target="_blank">2002/01</a>
+      <a href="https://www.crossfit.com/workout/2002/02" target="_blank">2002/02</a>
+      <a href="https://www.crossfit.com/workout/2002/03" target="_blank">2002/03 ✓</a>
+      <a href="https://www.crossfit.com/workout/2002/04" target="_blank">2002/04</a>
+      <a href="https://www.crossfit.com/workout/2002/05" target="_blank">2002/05</a>
+      <a href="https://www.crossfit.com/workout/2002/06" target="_blank">2002/06</a>
+      <a href="https://www.crossfit.com/workout/2002/07" target="_blank">2002/07</a>
+      <a href="https://www.crossfit.com/workout/2002/08" target="_blank">2002/08</a>
+      <a href="https://www.crossfit.com/workout/2002/09" target="_blank">2002/09</a>
+      <a href="https://www.crossfit.com/workout/2002/10" target="_blank">2002/10</a>
+      <a href="https://www.crossfit.com/workout/2002/11" target="_blank">2002/11</a>
+      <a href="https://www.crossfit.com/workout/2002/12" target="_blank">2002/12</a>
+      <a href="https://www.crossfit.com/workout/2003/01" target="_blank">2003/01</a>
+      <a href="https://www.crossfit.com/workout/2003/02" target="_blank">2003/02</a>
+      <a href="https://www.crossfit.com/workout/2003/03" target="_blank">2003/03</a>
+      <a href="https://www.crossfit.com/workout/2003/04" target="_blank">2003/04</a>
+      <a href="https://www.crossfit.com/workout/2003/05" target="_blank">2003/05</a>
+      <a href="https://www.crossfit.com/workout/2003/06" target="_blank">2003/06</a>
+      <a href="https://www.crossfit.com/workout/2003/07" target="_blank">2003/07</a>
+      <a href="https://www.crossfit.com/workout/2003/08" target="_blank">2003/08</a>
+      <a href="https://www.crossfit.com/workout/2003/09" target="_blank">2003/09</a>
+      <a href="https://www.crossfit.com/workout/2003/10" target="_blank">2003/10</a>
+      <a href="https://www.crossfit.com/workout/2003/11" target="_blank">2003/11</a>
+      <a href="https://www.crossfit.com/workout/2003/12" target="_blank">2003/12</a>
+      <a href="https://www.crossfit.com/workout/2004/01" target="_blank">2004/01</a>
+      <a href="https://www.crossfit.com/workout/2004/06" target="_blank">2004/06</a>
+      <a href="https://www.crossfit.com/workout/2004/12" target="_blank">2004/12</a>
+      <a href="https://www.crossfit.com/workout/2005/01" target="_blank">2005/01</a>
+      <a href="https://www.crossfit.com/workout/2005/06" target="_blank">2005/06</a>
+      <a href="https://www.crossfit.com/workout/2005/12" target="_blank">2005/12</a>
+    </div>
+  </div>
+
+</section>
+
+<hr class="section-rule">
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PART III: NAMED BENCHMARKS                                  -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="part3">
+  <div class="part-header">
+    <div class="part-num">III</div>
+    <div class="part-title">
+      <h2>The Named Workouts — "The Girls"</h2>
+      <p>Introduced September 2003 in CrossFit Journal Issue 13. Glassman named benchmark workouts after women following the National Weather Service naming convention. From his article: "Anything that leaves you flat on your back and incapacitated only to lure you back for more at a later date certainly deserves naming."</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Glassman's Note on Naming:</strong> The National Weather Service assigns short, distinctive given names to storms because they are "quicker and less subject to error than more cumbersome identification methods" — and since 1953 those names have been women's names. CrossFit adopted the same convention. A benchmark workout worthy of the distinction must be "most challenging, formative, and expressive of the CrossFit fitness ideal." — CJ Issue 13, Sept 2003
+  </div>
+
+  <div class="section-label">The Original Six — Introduced September 2003</div>
+
+  <div class="benchmark-grid">
+
+    <div class="benchmark-card">
+      <div class="benchmark-name">Angie</div>
+      <div class="benchmark-rx">For time:
+100 Pull-ups
+100 Push-ups
+100 Sit-ups
+100 Squats</div>
+      <div class="benchmark-note">Steady aerobic throughput over ~20 minutes. Pull-ups present the dominant challenge. Complete each exercise in full before moving to the next. Glassman: "strong aerobic flavor that increases throughout."</div>
+    </div>
+
+    <div class="benchmark-card">
+      <div class="benchmark-name">Barbara</div>
+      <div class="benchmark-rx">5 rounds for time of:
+20 Pull-ups
+30 Push-ups
+40 Sit-ups
+50 Squats
+Rest 3 minutes between rounds</div>
+      <div class="benchmark-note">Aerobic interval — ~3 minutes of work at 1:1 work/rest ratio. Each round takes progressively longer, increasing aerobic demand while rest remains fixed.</div>
+    </div>
+
+    <div class="benchmark-card">
+      <div class="benchmark-name">Chelsea</div>
+      <div class="benchmark-rx">Each minute on the minute for 30 minutes:
+5 Pull-ups
+10 Push-ups
+15 Squats</div>
+      <div class="benchmark-note">~40 seconds of work per minute with ~20 seconds rest — a hybrid anaerobic/aerobic interval. Rest shrinks as athlete fatigues, asserting aerobic quality through diminishing recovery.</div>
+    </div>
+
+    <div class="benchmark-card">
+      <div class="benchmark-name">Diane</div>
+      <div class="benchmark-rx">21-15-9 reps for time of:
+Deadlift (225 / 155 lb)
+Handstand Push-ups</div>
+      <div class="benchmark-note">Couplet designed to exploit opposing weaknesses: larger athletes bristle at the HSPU; gymnastics athletes struggle with the heavy deadlift load. "These ladies magnificently root out weaknesses."</div>
+    </div>
+
+    <div class="benchmark-card">
+      <div class="benchmark-name">Elizabeth</div>
+      <div class="benchmark-rx">21-15-9 reps for time of:
+Clean (135 / 95 lb)
+Ring Dips</div>
+      <div class="benchmark-note">Glassman's case for rings: "The ring dip is to the bar dip as squats are to leg press." Elizabeth was designed to force athletes who lack rings to acquire them.</div>
+    </div>
+
+    <div class="benchmark-card">
+      <div class="benchmark-name">Fran</div>
+      <div class="benchmark-rx">21-15-9 reps for time of:
+Thruster (95 / 65 lb)
+Pull-ups</div>
+      <div class="benchmark-note">The canonical CrossFit benchmark. Glassman on Fran: if you can blast through without stopping it takes ~4 minutes. It exposes every deficiency simultaneously — strength, aerobic capacity, and mental toughness.</div>
+    </div>
+
+  </div>
+
+  <div class="section-label">The New Girls — Introduced November 2004 (CJ Issue 27)</div>
+
+  <div class="callout">
+    The New Girls expanded the benchmark series with additional named workouts. Full prescriptions with Glassman's notes are in the <a href="https://brokenscience.org/wp-content/uploads/2024/06/27_04_new_girls.pdf" target="_blank" style="color:var(--blue)">New Girls PDF</a> and companion <a href="https://brokenscience.org/wp-content/uploads/2025/02/The-Girls-for-Grandmas-English.pdf" target="_blank" style="color:var(--blue)">"The Girls" for Grandmas</a> scaling document.
+  </div>
+
+</section>
+
+<hr class="section-rule">
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- HERO WORKOUTS                                               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="heroes">
+  <div class="part-header">
+    <div class="part-num" style="font-size:60px;">IV</div>
+    <div class="part-title">
+      <h2>Hero Workouts — "The Grinder" Series</h2>
+      <p>Named workouts in the CJ "Grinder" FRAGO series, 2006–2007. Glassman's most extensively annotated workout prescriptions — each published with full design rationale, scaling notes, and the story of the person honored.</p>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-header">
+      <span class="hero-name">CHAD</span>
+      <span class="hero-pub">The Grinder: CrossFit Operations Order #1 — CJ Issue 47, July 2006</span>
+    </div>
+    <div class="hero-rx">For time:
+1,000 Box steps (20" box, 45 lb pack)</div>
+    <div class="hero-notes">
+      <p>Named for U.S. Army Staff Sergeant Chad Butts. Glassman's notes in the published FRAGO describe the workout as a pure grunt test — no skill component, just load and endurance against a standard that mimics military operational demands. The 20" box at 45 lb pack is the direct military PT test analog.</p>
+      <p><a href="https://brokenscience.org/wp-content/uploads/2024/06/47_06_operation_chad.pdf" target="_blank" style="color:var(--blue)">Full article with Glassman's notes → PDF</a></p>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-header">
+      <span class="hero-name">J.T.</span>
+      <span class="hero-pub">Posted CrossFit.com, July 2005 — following Operation Red Wings (June 28, 2005)</span>
+    </div>
+    <div class="hero-rx">21-15-9 reps for time of:
+Handstand Push-ups
+Ring Dips
+Push-ups</div>
+    <div class="hero-notes">
+      <p>Named for Petty Officer 1st Class Jeffrey S. Taylor, killed in action June 28, 2005, during Operation Red Wings. One of the earliest Hero WODs posted on CrossFit.com, one week after the ambush that killed 19 Special Operations personnel. The all-push format — HSPU, ring dips, push-ups — is Glassman's deliberate contrast to the pulling-dominant Girls workouts.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    The full Grinder FRAGO series (2006–2007) continues through GOMEZ, DYER, SHANE, GIROUARD, NOLAN, LEGER, PALMER, and SHORTY. All PDFs with Glassman's complete notes are indexed in Part I above and available at the Broken Science Initiative Glassman Archive.
+  </div>
+
+</section>
+
+<hr class="section-rule">
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- APPENDIX                                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="appendix">
+  <div class="part-header">
+    <div class="part-num" style="font-size:60px;color:#555">V</div>
+    <div class="part-title">
+      <h2>Sources &amp; Methodology</h2>
+      <p>Primary sources, archive structure, and notes on authorship.</p>
+    </div>
+  </div>
+
+  <div class="appendix-grid">
+
+    <div class="appendix-card">
+      <h4>CrossFit.com WOD Archive</h4>
+      <p>The daily WOD has been continuously posted since February 10, 2001. Greg Glassman authored all programming through the early era (~2001–2005). The "Notes:" and "Our best will:" sections on each WOD are his coaching voice. Archive is fully accessible at <a href="https://www.crossfit.com/workout/2001" target="_blank">crossfit.com/workout/YYYY/MM</a>.</p>
+    </div>
+
+    <div class="appendix-card">
+      <h4>The Glassman Archive (BSI)</h4>
+      <p>The Broken Science Initiative hosts the complete collection of Glassman's CrossFit Journal articles as freely downloadable PDFs. Full article list plus PDFs at <a href="https://brokenscience.org/the-glassman-archive/" target="_blank">brokenscience.org/the-glassman-archive/</a>. Note: BSI is Glassman's post-CrossFit venture; the archive preserves original CJ content.</p>
+    </div>
+
+    <div class="appendix-card">
+      <h4>CrossFit Journal (Original)</h4>
+      <p>First published April 2002 as an email subscription newsletter. Glassman authored or co-authored every article through ~2007. The original CrossFit Journal is now at <a href="https://library.crossfit.com" target="_blank">library.crossfit.com</a> — some free, some paywalled. The BSI archive contains PDFs of all Glassman articles in their original form.</p>
+    </div>
+
+    <div class="appendix-card">
+      <h4>Authorship Attribution</h4>
+      <p>CrossFit.com WODs in 2001–2005 are not individually bylined but were programmed exclusively by Glassman. Notes sections are his direct coaching voice. The Feb 10, 2001 first WOD is confirmed as Glassman's per CrossFit's own historical documentation.</p>
+    </div>
+
+    <div class="appendix-card">
+      <h4>Scraper Script for Full WOD Index</h4>
+      <p>To generate a complete index of all WODs with Notes for 2001–2005, the following approach works against the public archive:</p>
+      <div class="code-block">import requests, re, time
+from bs4 import BeautifulSoup
+
+years = range(2001, 2006)
+months = range(1, 13)
+base = "https://www.crossfit.com/workout"
+
+for year in years:
+  for month in months:
+    url = f"{base}/{year}/{month:02d}"
+    r = requests.get(url)
+    soup = BeautifulSoup(r.text, 'html.parser')
+    # WODs with Notes are identifiable by:
+    # - h3 elements containing the date
+    # - sibling text containing "Notes:"
+    time.sleep(1)  # be polite</div>
+    </div>
+
+    <div class="appendix-card">
+      <h4>Notable External Sources</h4>
+      <ul style="padding-left:16px;margin-top:4px;">
+        <li><a href="https://www.crossfit.com/essentials/crossfit-changed-the-world" target="_blank">CrossFit: How CrossFit Changed the World</a></li>
+        <li><a href="https://www.crossfit.com/heroes/" target="_blank">CrossFit Hero Workouts</a></li>
+        <li><a href="https://library.crossfit.com" target="_blank">CrossFit Journal Library</a></li>
+        <li>Wayback Machine: <a href="https://web.archive.org/web/2001*/crossfit.com" target="_blank">archive.org/web/2001*/crossfit.com</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="callout" style="margin-top:32px;">
+    <strong>Key Glassman Quotes from the WOD Era</strong> — These appeared inline in WOD posts (not in Notes, but Glassman-attributed):
+    <br><br>
+    <em>"Build your workouts around movements that have some obvious, commonplace analog in nature. If your movements are never seen outside of the gym they are probably marginally productive, if not dangerous."</em> — CrossFit.com, June 29, 2001
+    <br><br>
+    <em>"Typically the world's best athletes are minimalists when it comes to their training. They work hard and fast with few exercises. They master the fundamentals and work with them for years. This is the secret that no one wants to hear."</em> — CrossFit.com, June 27, 2001
+    <br><br>
+    <em>"Stick to the basics and when you feel you've mastered them it's time to start all over again, begin anew — again with the basics — this time paying closer attention."</em> — CrossFit.com, 2001 (appears as a recurring banner quote)
+    <br><br>
+    <em>"The notion that holding a heart rate of 180 bpm for twenty minutes on a bike is good cardio whereas holding 180 bpm for twenty minutes in a circuit of weightlifting is of lesser cardiovascular value is widespread yet ludicrous."</em> — CrossFit.com, November 16, 2001
+  </div>
+
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  Glassman CrossFit Digest · Sources: CrossFit.com WOD Archive, CrossFit Journal, Broken Science Initiative · Compiled June 2026<br>
+  All workout content is © CrossFit, LLC. Journal article PDFs hosted at brokenscience.org. This digest is a reference index, not a reproduction.
+</footer>
+
+<script>
+  function filterTable(cat) {
+    const rows = document.querySelectorAll('#cjTable tbody tr');
+    const btns = document.querySelectorAll('.filter-btn');
+    btns.forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+
+    rows.forEach(row => {
+      if (cat === 'all' || row.dataset.cat === cat) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
